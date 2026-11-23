@@ -1,15 +1,12 @@
 ---
 name: persona-walkthrough
 description: Have one or more saved personas actually use a product - a web app, site, CLI, API or install flow - toward a goal, logging every action and what they thought at each step, then audit the journey's quality from those logs. Use when the user wants a persona to try, use, test-drive or walk through the product, a think-aloud or usability test, a user-journey or onboarding audit, to see where a type of user gets stuck, or to know whether a customer could actually complete a task.
+argument-hint: '<persona-id[,persona-id...]> <goal> [--at url|command] [--budget N]'
 ---
 
 # persona-walkthrough
 
-> **Shared references.** This skill cites files like `journey-contract.md`. Try,
-> in order: `.claude/persona-council/<file>` (installed with `npx persona-council
-> init`), `${CLAUDE_PLUGIN_ROOT}/reference/<file>` (Claude Code plugin install),
-> then `references/<file>` in this skill's own directory (installed with
-> `npx skills add` or any other Agent Skills-compatible installer).
+> Reference files cited by bare name are in `references/` next to this SKILL.md.
 
 A persona stops giving opinions and starts doing things. It gets a goal and the
 real product, works toward the goal the way that person would, and logs what it
@@ -35,7 +32,8 @@ roster list` shows them. Otherwise, if no persona is named, propose one or two
 whose traits most plausibly change the journey - the first-timer against the
 power user, the time-poor buyer against the careful admin - and say why.
 
-A generic "user" walks the happy path and finds nothing. Do not improvise one.
+A generic "user" walks the happy path and finds nothing. If no saved persona
+fits, draft walkers with specific traits (`dispatch.md` step 1), not a "user".
 
 ## 2. Establish what can actually be driven
 

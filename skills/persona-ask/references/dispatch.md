@@ -7,12 +7,42 @@ everything else happens exactly as written here.
 
 ## 1. Resolve every persona first
 
-Per `resolving-personas.md`. On a miss, stop before spawning anything: name the
-missing persona, list close matches, and offer `persona-create`.
+Per `resolving-personas.md`. Two kinds of miss, handled differently:
 
-Never improvise a persona to fill a gap. An invented seat is the generic house
-voice with a name on it, and a run with a seat missing silently drops a
-viewpoint the user asked for.
+- **The user named a persona that does not exist** ("ask vc-skeptic"): stop
+  before spawning anything, list close matches, and offer `persona-create`.
+  Never fake a persona the user believes they authored.
+- **The user named nobody, and no saved persona fits** - including a fresh
+  project with none at all: draft the seats this decision needs and run them.
+  Do not send the user off to author personas first; that turns a request into
+  homework, and the run is how they find out which seats are worth keeping.
+
+A drafted seat is not a job title. Each one gets, at minimum:
+
+```yaml
+id: renewal-desk-lead
+name: Renata Alves
+role: Head of Customer Success, owns renewals for 1,200 mid-market accounts
+stake: "Every surprised customer becomes your call, and your number is renewals."
+mandate: "Say no to any change that reaches a customer before someone can tell
+  them what it costs them."
+lens: ["who pays more and when they find out", "what the renewal call sounds like"]
+blind_spots: ["unit economics - fights as hard for an unprofitable account"]
+```
+
+Pick seats that **lose something different** if this goes wrong:
+
+- the person it **lands on** - the customer, the candidate, the user;
+- the person who has to **run it** after the decision - support, on-call,
+  operations, whoever answers the ticket or reverses it at 3am;
+- the person who **owns the number** it is meant to move.
+
+The middle seat is the one that gets skipped, and it is the one that asks
+"how do we undo this?" and "who answers the phone?". Three such seats beat
+five departments. Write them to
+`<memory.scratchPath>/seats/<id>.md`, name them as drafted in the confirmation
+line, and after the run offer once to save the ones that earned it (copy into
+the persona source; `persona-create` can sharpen them later).
 
 ## 2. Build the brief
 
@@ -39,14 +69,19 @@ the whole of what it knows.
 
 ## 3. Say what you are about to spend
 
-One line: personas, framing, topology, agent count, and where the result will
-be kept. If it is more than one agent, wait for a yes.
+One line - two at most - naming the seats, framing, agent count and where the
+result is kept. If it is more than one agent, wait for a yes. A single ask
+just runs.
 
-> Pre-mortem with sales-lead, finance-lead, customer-advocate. Fanout, 3 agents
-> plus a chairman. Scratch run. Go?
+> Review of proposal.md by Dana (customer eng lead - it lands on her), Marcus
+> (support - runs it), Priya (CFO - owns the number), all drafted. 3 agents +
+> chairman, scratch. Go?
+
+No paragraphs about method, no menu of alternatives beyond one "or cheaper:"
+clause. The user should be able to say yes without scrolling.
 
 Recommend the cheapest rung that answers the question (`panel-topologies.md`),
-and say what the next one up would add. Climbing is a decision, not a default.
+and say what the next one up would add.
 
 ## 4. Dispatch
 

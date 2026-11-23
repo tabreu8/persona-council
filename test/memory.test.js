@@ -389,6 +389,7 @@ const FULL_RECORDS = {
     }],
     synthesis: {
       decision: 'DECISION-SENTINEL',
+      mustFix: [{ problem: 'MUSTFIX-SENTINEL', raisedBy: ['RAISEDBY-SENTINEL'] }],
       consensus: ['CONSENSUS-SENTINEL'],
       factualDisputes: [{ dispute: 'FACTUAL-SENTINEL', settledBy: 'SETTLEDBY-SENTINEL' }],
       valueDisputes: [{ dispute: 'VALUE-SENTINEL', tradeoff: 'TRADEOFF-SENTINEL' }],

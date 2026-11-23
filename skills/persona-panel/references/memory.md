@@ -84,7 +84,9 @@ Written by the panel run, at `<decisionsPath>/<id>/decision.json`:
       "changeMyMind": "...", "summary": "..." }
   ],
   "synthesis": {
-    "decision": "...", "consensus": [],
+    "decision": "...",
+    "mustFix": [{ "problem": "...", "raisedBy": ["sales-lead", "chairman"] }],
+    "consensus": [],
     "factualDisputes": [{ "dispute": "...", "settledBy": "..." }],
     "valueDisputes": [{ "dispute": "...", "tradeoff": "..." }],
     "blindSpots": [], "actionPlan": [{ "step": "...", "closes": "..." }],

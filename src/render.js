@@ -100,6 +100,16 @@ export function renderMemoMarkdown(record) {
   const head = headline(record);
   if (head) lines.push(isEvaluative(record) ? '## Decision' : '## In short', '', head, '');
 
+  // The merged, ranked list is what a reader acts on. Per-seat detail follows.
+  if ((s.mustFix || []).length) {
+    lines.push('## What must change', '');
+    s.mustFix.forEach((item, i) => {
+      const by = item.raisedBy ? ` — ${[].concat(item.raisedBy).join(', ')}` : '';
+      lines.push(`${i + 1}. ${item.problem || item}${by}`);
+    });
+    lines.push('');
+  }
+
   if ((record.contributions || []).length) {
     lines.push('## Ideas', '');
     for (const c of record.contributions) {
@@ -364,6 +374,13 @@ export function renderMemoHtml(record, { title } = {}) {
   const head = headline(record);
   if (head) {
     parts.push(`<h2>${isEvaluative(record) ? 'Decision' : 'In short'}</h2>`, `<div class="decision">${esc(head)}</div>`);
+  }
+
+  if ((s.mustFix || []).length) {
+    parts.push('<h2>What must change</h2>', `<ol>${s.mustFix.map((item) => {
+      const by = item.raisedBy ? ` <span class="closes">— ${esc([].concat(item.raisedBy).join(', '))}</span>` : '';
+      return `<li>${esc(item.problem || item)}${by}</li>`;
+    }).join('')}</ol>`);
   }
 
   if ((record.contributions || []).length) {

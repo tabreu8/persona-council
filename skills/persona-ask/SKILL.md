@@ -1,15 +1,12 @@
 ---
 name: persona-ask
 description: Query one saved persona in an isolated sub-agent that sees only a clean, neutral payload, so its verdict is not anchored to the current conversation. Use when the user wants an unbiased or independent read, a second opinion, a sanity check, or a review of a document or diff by a specific persona. Supports attaching files to the persona's clean context.
+argument-hint: '<persona-id> <question> [--file path]'
 ---
 
 # persona-ask
 
-> **Shared references.** This skill cites files like `dispatch.md`. Try, in
-> order: `.claude/persona-council/<file>` (installed with `npx persona-council
-> init`), `${CLAUDE_PLUGIN_ROOT}/reference/<file>` (Claude Code plugin install),
-> then `references/<file>` in this skill's own directory (installed with
-> `npx skills add` or any other Agent Skills-compatible installer).
+> Reference files cited by bare name are in `references/` next to this SKILL.md.
 
 Run one persona in a fresh sub-agent that has never seen this conversation, and
 bring back a structured verdict. The second rung of the ladder in
@@ -52,6 +49,11 @@ judge, return insufficient-information and say precisely what is missing.
 A card: the persona's name and role, then the contract sections unedited. Do
 not summarize away the concerns or add your rebuttal inside the card. If you
 disagree, say so *after* it, marked as your own view.
+
+Then **what this seat did not cover**: one seat sees through one lens, so a
+lone verdict can be narrower than a plain review. Add the problems you see in
+the artifact that fall outside its lens - a few bullets, marked as yours. The
+user should never get less from asking a persona than from asking you.
 
 ```markdown
 > **Priya Raman** - Head of Customer Success

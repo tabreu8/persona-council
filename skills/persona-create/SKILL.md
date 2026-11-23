@@ -1,15 +1,12 @@
 ---
 name: persona-create
 description: Author a reusable persona (a named viewpoint with its own stake, biases and blind spots) and save it to the configured persona source. Use when the user asks to create, define, build, edit or improve a persona, an expert reviewer, a council seat, or "someone who thinks like X". Also use when another persona-* skill needs a persona that does not exist yet.
+argument-hint: '[persona id or description, e.g. "a skeptical seed-stage VC"]'
 ---
 
 # persona-create
 
-> **Shared references.** This skill cites files like `resolving-personas.md`. Try, in
-> order: `.claude/persona-council/<file>` (installed with `npx persona-council
-> init`), `${CLAUDE_PLUGIN_ROOT}/reference/<file>` (Claude Code plugin install),
-> then `references/<file>` in this skill's own directory (installed with
-> `npx skills add` or any other Agent Skills-compatible installer).
+> Reference files cited by bare name are in `references/` next to this SKILL.md.
 
 Turn a rough idea ("a skeptical VC", "our security lead") into a persona file
 sharp enough that its opinions are worth reading.
@@ -23,7 +20,7 @@ write here. A bland persona produces bland agreement.
 
 Read `.claude/persona-council.config.json` and find the source named by
 `writeTo` (default: `.claude/personas`, id `local`). See
-`.claude/persona-council/resolving-personas.md`.
+`resolving-personas.md`.
 
 If `writeTo` names an `mcp` source (a Notion workspace, say), the persona is
 authored there using that server's tools, following the source's `resolve`
@@ -37,7 +34,7 @@ persona built from real material surfaces *your* considerations, in the words
 your customers, reviewers or competitors actually use. The quality gap is larger
 than any amount of prompt tuning.
 
-Two routes, both in `.claude/persona-council/grounding.md`:
+Two routes, both in `grounding.md`:
 
 - **Material the user has** - "build it from support-tickets-q2.csv", "from
   Maria's last 50 PR comments", "read docs/competitors/". Read it, pull real
@@ -76,7 +73,7 @@ correct it. A concrete draft to react to beats an interview.
 particular persona distinct - their authority level, how they use social media,
 a like or dislike that shapes judgment. Any frontmatter key outside the fixed
 schema is preserved and handed to the sub-agent along with everything else; see
-`.claude/persona-council/persona-schema.md`. Don't ask about this by rote -
+`persona-schema.md`. Don't ask about this by rote -
 add one only when it would change a sentence the persona writes:
 
 - `authority_level: "can block a launch alone, cannot approve budget"` changes
@@ -92,7 +89,7 @@ reason, and an empty custom field is worse than none.
 
 ### 4. Write the file
 
-Follow `.claude/persona-council/persona-schema.md` exactly. Non-negotiables:
+Follow `persona-schema.md` exactly. Non-negotiables:
 
 - **`stake`** - a concrete consequence this persona personally absorbs. Not
   "cares about quality", but "your team takes every angry renewal call this

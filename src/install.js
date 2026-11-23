@@ -213,7 +213,7 @@ function buildGenericGuide() {
     for (const name of fs.readdirSync(skillsDir).sort()) {
       const file = path.join(skillsDir, name, 'SKILL.md');
       if (!fs.existsSync(file)) continue;
-      const body = fs.readFileSync(file, 'utf8').replace(/^---[\s\S]*?---\n/, '');
+      const body = fs.readFileSync(file, 'utf8').replace(/^---[\s\S]*?---\n/, '').replace(/^> Reference files cited.*\n/m, '');
       // Demote the skill's own headings so they nest under its name instead of
       // sitting beside it, which flattens the manual into one long list.
       const nested = body.trim().replace(/^(#{1,5}) /gm, '#$1 ').replace(/^## persona-[a-z]+\n|^## council\n/m, '');

@@ -54,12 +54,14 @@ If no source has the id:
 1. List the ids that *are* available, and note any that are close.
 2. Offer to create it: "`vc-skeptic` doesn't exist yet. Want me to build it with
    persona-create, or did you mean `vc-analyst`?"
-3. Stop and wait. Do not improvise a persona from its id - a persona the user
-   never authored, giving advice under a name they trust, is a trap.
+3. Stop and wait. Do not improvise a persona from a name the user gave - a
+   persona the user never authored, giving advice under a name they trust, is
+   a trap.
 
-The one exception: if the user explicitly asks for an ad-hoc persona that they
-do not want saved ("just think like a cranky DBA for a second"), you may
-construct one in the moment. Say clearly that it is ad-hoc and unsaved.
+That applies when the user **named** a persona. When they named nobody and no
+saved persona fits the question, the dispatching skills draft seats for the
+decision instead of stopping (their shared dispatch procedure, step 1). Drafted seats are
+labelled as drafted, live in scratch, and are saved only if the user says so.
 
 ## 4. Check it before you use it
 

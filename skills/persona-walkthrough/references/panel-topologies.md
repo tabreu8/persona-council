@@ -25,8 +25,10 @@ did not go cheaper or dearer.
 | panel `chain` | N + 1 | A hardened artifact, anchored to seat one |
 | panel `roundtable` | N x rounds + 1 | An argued-out decision with positions that moved |
 
-Climbing a rung should be a decision, not a default. Most questions are answered
-at `ask`.
+Climbing a rung should be a decision, not a default. A single viewpoint is
+`ask`; a decision on an artifact starts at a 3-seat `fanout`, because one seat
+is narrower than a plain review. `chain` and `roundtable` are for when the user
+asks for hardening or argument.
 
 ---
 
@@ -36,7 +38,7 @@ at `ask`.
 2. Dispatch all seats **in a single message** so they run concurrently. Each
    sub-agent gets: the persona file contents, the payload, the verdict contract.
 3. No seat sees another's output. Do not tell any seat who else is on the panel.
-4. Collect verdicts and hand them to the chairman.
+4. Collect verdicts and hand them to the chairman, with the same brief.
 
 ## chain
 
@@ -88,16 +90,16 @@ the output as an injected dissenter, not a real council member.
 
 ## Chairman synthesis
 
-The chairman is the last sub-agent, and it sees every verdict but not the main
-conversation. It outputs:
+The chairman is the last sub-agent. It sees the brief and every verdict, but
+not the main conversation. It outputs:
 
 1. **Decision** - one line, with the confidence the evidence actually supports.
 2. **Consensus vs dissent table** - seat, verdict, confidence, one-line position.
 3. **Where they agree** - and whether that agreement is load-bearing or shallow.
 4. **Where they disagree** - split into factual disputes (name the test that
    settles each) and value disputes (escalate to the user; do not adjudicate).
-5. **Blind spots** - what no seat raised. This needs an explicit pass: what does
-   this roster of personas structurally fail to see?
+5. **Blind spots** - what no seat raised. Two passes: problems in the artifact
+   itself that nobody named, and what this roster structurally fails to see.
 6. **Action plan** - concrete next steps, each tagged with the concern it closes.
 7. **Confidence warning** - if all seats agreed, say so and say why that might
    be a property of the roster rather than of the proposal.

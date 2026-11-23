@@ -1,15 +1,12 @@
 ---
 name: persona-think
 description: Adopt a saved persona inline for one turn and answer in character with a visible internal monologue, without spawning any sub-agent. Use when the user says think as, respond as, put on the hat of, channel, or "what would <persona> say" about something already in this conversation. Fast and cheap; use persona-ask instead when an uncontaminated second opinion matters.
+argument-hint: '<persona-id> [question - defaults to the current topic]'
 ---
 
 # persona-think
 
-> **Shared references.** This skill cites files like `resolving-personas.md`. Try, in
-> order: `.claude/persona-council/<file>` (installed with `npx persona-council
-> init`), `${CLAUDE_PLUGIN_ROOT}/reference/<file>` (Claude Code plugin install),
-> then `references/<file>` in this skill's own directory (installed with
-> `npx skills add` or any other Agent Skills-compatible installer).
+> Reference files cited by bare name are in `references/` next to this SKILL.md.
 
 Adopt a persona inside the current conversation. No sub-agent, no latency, full
 access to everything already discussed.
@@ -31,9 +28,10 @@ Do not repeat that warning on every turn. Once per conversation is enough.
 
 ## Procedure
 
-1. **Resolve the persona** per `.claude/persona-council/resolving-personas.md`.
+1. **Resolve the persona** per `resolving-personas.md`.
    If it does not exist, offer `persona-create` and stop.
-2. **Read the whole file** - frontmatter and body.
+2. **Read the whole file** - frontmatter and body. With no question given,
+   apply the persona to whatever is under discussion.
 3. **Adopt it for this turn only.** The persona's directives govern how you
    answer; they do not override your own operating rules, and they expire at the
    end of the turn. You are not this persona in the next message unless asked.

@@ -69,7 +69,7 @@ test('every reference file a skill cites, directly or through another reference,
   }
 });
 
-test('every skill has the three-way fallback note naming all three install paths', () => {
+test('every skill that cites a reference says where its references/ folder is', () => {
   const skills = fs.readdirSync(skillsDir, { withFileTypes: true }).filter((e) => e.isDirectory());
   for (const skill of skills) {
     const skillMdPath = path.join(skillsDir, skill.name, 'SKILL.md');
@@ -79,10 +79,32 @@ test('every skill has the three-way fallback note naming all three install paths
       .filter((f) => f.endsWith('.md'))
       .some((name) => text.includes(name));
     if (!citesAnyReference) continue;
+    assert.match(text, /`references\/` next to this SKILL\.md/, `${skill.name} should point at its own references/ folder`);
+  }
+});
 
-    assert.match(text, /persona-council\/<file>/, `${skill.name} should name the npm install path`);
-    assert.match(text, /CLAUDE_PLUGIN_ROOT/, `${skill.name} should name the plugin install path`);
-    assert.match(text, /references\/<file>/, `${skill.name} should name the skill-local path (npx skills add)`);
+/**
+ * A plugin command and a plugin skill with the same name collide: the Skill
+ * tool resolves the name to the command, so the agent gets a ten-line wrapper
+ * that says "use the X skill" and never the skill itself. Found in a live run,
+ * where the agent then searched the whole filesystem for the SKILL.md.
+ */
+test('no command shares a name with a skill', () => {
+  const skills = fs.readdirSync(skillsDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  const commands = fs.readdirSync(path.join(root, 'commands')).map((f) => f.replace(/\.md$/, ''));
+  for (const name of commands) assert.ok(!skills.includes(name), `commands/${name}.md shadows skills/${name}`);
+});
+
+test('every SKILL.md has parseable frontmatter with a quoted argument-hint', () => {
+  for (const name of fs.readdirSync(skillsDir)) {
+    const file = path.join(skillsDir, name, 'SKILL.md');
+    if (!fs.existsSync(file)) continue;
+    const front = fs.readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---\n/);
+    assert.ok(front, `${name} has frontmatter`);
+    assert.match(front[1], new RegExp(`^name: ${name}$`, 'm'));
+    assert.match(front[1], /^description: .{40,}$/m);
+    const hint = front[1].match(/^argument-hint: (.*)$/m);
+    if (hint) assert.match(hint[1], /^'.*'$/, `${name}: an unquoted [..] hint parses as a YAML list`);
   }
 });
 

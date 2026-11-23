@@ -1,25 +1,28 @@
 ---
 name: council
 description: Entry point for persona work — routes a request to the right persona capability (create, think, ask, panel, walkthrough) and picks the cheapest rung that answers the question. Use when the user asks for the council, for personas generally, for feedback or perspectives on something, or invokes /council without saying which mode they want.
+argument-hint: '[what you want weighed, in plain words]'
 ---
 
 # council
 
-> **Shared references.** Files cited here are tried, in order, at
-> `.claude/persona-council/<file>` (npx install), `${CLAUDE_PLUGIN_ROOT}/reference/<file>`
-> (plugin install), then `references/<file>` in this skill's own directory
-> (installed with `npx skills add` or any other Agent Skills-compatible installer).
+> Reference files cited by bare name are in `references/` next to this SKILL.md.
 
 One door. Hand the request to the skill whose description fits it -
 `persona-create`, `persona-think`, `persona-ask`, `persona-panel`,
 `persona-walkthrough` - and do not make the user learn their names. This skill
 only adds the three things no single skill can decide on its own.
 
-## 1. No personas yet → build one first
+An empty request: say in three lines what the council can do, list the
+personas and rosters available, and ask what they want weighed.
 
-Check with `npx persona-council list` (or the configured source directories).
-If there are none, run nothing. Say what the council needs and offer
-`persona-create`. One good persona beats an empty panel.
+## 1. No personas yet → draft the seats, don't send them away
+
+A fresh project has no personas. That is not a reason to run nothing or to
+answer alone: draft seats for this decision per `dispatch.md` step 1, say they
+are drafted, and run. Afterwards, offer once to save the seats that earned it.
+If the user named a persona that does not exist, that is different - stop and
+offer `persona-create`.
 
 ## 2. Default to the cheapest rung
 
@@ -31,8 +34,18 @@ If there are none, run nothing. Say what the council needs and offer
 | panel `fanout` / `chain` | N + 1 |
 | panel `roundtable` | N x rounds + 1 |
 
-A bare artifact and "thoughts?" is one `persona-ask` with the most relevant
-seat, not a panel. Say what the next rung up would add, and let the user climb:
+Which rung answers it:
+
+- **One viewpoint** - "what would sales say", "quick gut check", a named
+  persona - is `think` or `ask`.
+- **A decision on an artifact** - "review this before we decide", "should we
+  ship this", a proposal or plan with no persona named - is a 3-seat `fanout`
+  panel. One seat is narrower than a plain review: in testing, a lone seat
+  caught no more planted problems than asking with no skill at all, while
+  three seats with different stakes plus a chairman caught more and surfaced
+  problems the plain review never mentioned.
+
+Say what the next rung up would add, and let the user climb:
 
 > Asked the customer advocate — one clean read. If you want it weighed against
 > sales and finance too, that's a 4-agent panel.
