@@ -109,7 +109,10 @@ idea in a generative run is frequently the one only a single seat could see.
 2. **What landed and what did not** — with the actual words that landed.
 3. **The objection nobody could answer** — if one recurs, it is the finding.
 4. **What nobody mentioned** — including anything you expected them to.
-5. **What to change**, and the cheapest way to test that it helped.
+5. **What to change**, and the cheapest way to test that it helped. When the
+   thing is copy - a headline, an email, a page - write the changed lines
+   themselves, not advice about them. A rewrite the user can paste beats a
+   paragraph on what the rewrite should do.
 
 Do not average reactions into a sentiment. "Two would forward it, one would
 ignore it, one would ask about price first" is usable. "Broadly positive" is not.

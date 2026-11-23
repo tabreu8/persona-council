@@ -112,7 +112,7 @@ test('references are followed transitively, so a skill citing dispatch.md also g
   const referenceFiles = fs.readdirSync(referenceDir).filter((f) => f.endsWith('.md'));
   const cited = citedReferences(path.join(skillsDir, 'persona-ask', 'SKILL.md'), referenceFiles);
   assert.ok(cited.includes('dispatch.md'));
-  for (const name of ['briefing.md', 'independence.md', 'memory.md', 'resolving-personas.md']) {
+  for (const name of ['memory.md', 'resolving-personas.md', 'panel-topologies.md']) {
     assert.ok(cited.includes(name), `persona-ask reaches ${name} through dispatch.md`);
   }
 });

@@ -9,8 +9,11 @@ argument-hint: '<persona-id> <question> [--file path]'
 > Reference files cited by bare name are in `references/` next to this SKILL.md.
 
 Run one persona in a fresh sub-agent that has never seen this conversation, and
-bring back a structured verdict. The second rung of the ladder in
-`panel-topologies.md`, and the right answer to most questions.
+bring back a structured verdict. The right tool when the user wants **one
+particular viewpoint** - "what would our renewal desk say?" - uncontaminated
+by this chat. When the question is "should we do this?" and no persona is
+named, a 3-seat panel serves better: one lens alone reads narrower than a
+plain review, and lost to one in every blind comparison we ran.
 
 Follow `dispatch.md` for every step. What is specific to a single ask:
 
@@ -46,24 +49,33 @@ judge, return insufficient-information and say precisely what is missing.
 
 ## Present
 
-A card: the persona's name and role, then the contract sections unedited. Do
-not summarize away the concerns or add your rebuttal inside the card. If you
-disagree, say so *after* it, marked as your own view.
+The user reads this to decide, not to watch a role-play. In this order:
 
-Then **what this seat did not cover**: one seat sees through one lens, so a
-lone verdict can be narrower than a plain review. Add the problems you see in
-the artifact that fall outside its lens - a few bullets, marked as yours. The
-user should never get less from asking a persona than from asking you.
+1. **One line:** who answered, the verdict, and the gist.
+2. **What must change**, ranked by consequence: the seat's concerns in its own
+   words, merged with the problems you see in the artifact that fall outside
+   its lens, each tagged with whose it is. One seat sees through one lens; a
+   lone verdict presented on its own reads narrower than a plain review, and
+   in blind comparisons it lost to one even when it caught more. The user
+   should never get less from asking a persona than from asking you.
+3. **What would change its mind**, verbatim.
+4. **Recommendation** - one line, yours, marked as yours: what to do next.
+5. The footer line from `dispatch.md`.
 
 ```markdown
-> **Priya Raman** - Head of Customer Success
-> ---
-> **Verdict:** oppose (confidence: high)
-> **Top concerns**
-> 1. [blocking] ...
-> **Would change my mind:** ...
-> **In one line:** ...
+**Priya Raman** (Head of Customer Success) - oppose, high confidence: nobody
+can tell a customer what this costs them before the invoice arrives.
+
+**What must change**
+1. No per-account impact - the average hides who pays 3x. *(Priya, blocking)*
+2. The two sections give different start dates. *(mine - outside her lens)*
+3. ...
+
+**Would change her mind:** a bill comparison for every account...
 ```
+
+Do not soften or reword the seat's concerns, and do not rebut them inside the
+list - if you disagree, say so in one line after it, marked as yours.
 
 ## Cost and memory
 

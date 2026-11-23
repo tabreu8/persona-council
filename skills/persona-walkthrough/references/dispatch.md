@@ -30,6 +30,11 @@ lens: ["who pays more and when they find out", "what the renewal call sounds lik
 blind_spots: ["unit economics - fights as hard for an unprofitable account"]
 ```
 
+A seat describes a person and what they stand to lose - never invented facts
+about the case. "CTO of a customer on 6 seats making millions of calls" puts
+numbers into the run that nobody measured, and they come back as the
+headline evidence. Leave quantities to the artifact.
+
 Pick seats that **lose something different** if this goes wrong:
 
 - the person it **lands on** - the customer, the candidate, the user;
@@ -46,26 +51,36 @@ the persona source; `persona-create` can sharpen them later).
 
 ## 2. Build the brief
 
-Follow `briefing.md`: a sub-agent can only work with what it was handed, and a
-thin brief comes back as `insufficient-information` or a walker lost for the
-wrong reasons. If a critical fact is missing and cheap to get, get it or ask
-the user for it before spending anything.
+A sub-agent starts empty; the brief is the whole of what it knows. A thin one
+comes back as four variations of `insufficient-information`, or a walker lost
+for the wrong reasons.
 
 The brief contains, and contains only:
 
 - **The question or goal, verbatim** - the user's words, not your paraphrase.
 - **The artifact** - inline, or as an absolute path the sub-agent can read.
 - **Attachments** the user named. Pass paths; let the sub-agent read them.
-- **Bare facts** the persona needs and cannot look up. Facts only.
+- **The standard, verbatim**, if the framing is `gate`.
+- **Bare facts** the persona needs and cannot look up - numbers, constraints,
+  who already decided what - and anything deliberately out of scope.
+
+Before dispatching, ask what a competent person in these seats would want to
+know first. If a critical fact is missing and cheap to get - a number in the
+repo, a one-line answer from the user - get it before spending N agents. If it
+is expensive, dispatch anyway and say in the brief what the seats are working
+without.
 
 It must never contain your opinion, the user's apparent preference, praise or
-criticism of the artifact, what you expect back, what another persona said,
-deadline pressure, or sunk cost. When unsure about a line, read
-`independence.md` and apply its test: would this sentence still be here if the
-user were hoping for the opposite answer?
+criticism of the artifact, what you expect back, what another persona or a
+previous run concluded, deadline pressure, or sunk cost. Deadline and sunk
+cost feel most like facts and do the most damage: "we've already built most of
+it" is an argument, not context. The test for any line:
 
-You are the only way bias reaches a sub-agent. It starts empty; the brief is
-the whole of what it knows.
+> Would this sentence still be in the brief if the user were hoping for the
+> opposite answer?
+
+You are the only way bias reaches a sub-agent. Isolation is real; neutrality
+is your discipline.
 
 ## 3. Say what you are about to spend
 
@@ -135,21 +150,24 @@ npx persona-council prune                              # tidy scratch
 
 ## 6. Present
 
-Lead with what the user came for; each skill says what that is. Then:
+Lead with what the user came for; each skill says what that is. The findings
+are the product - process is not. Seat bios, method, file paths and a menu of
+next steps all cost reading time and, in blind comparisons, are what made a
+panel read worse than a plain review that found less.
 
-- Say what went into the brief, so the user can tell "the persona disagreed
-  with me" from "the persona had half the picture".
-- Close with one line on what this run structurally could not see.
-- If a result makes a persona look miscalibrated - it agreed with everything,
-  or objected to things its real counterpart would not - say so once, with the
-  evidence, and offer to adjust it through `persona-create`. Never edit a
-  persona on your own.
+End with **one footer line**: what went into the brief (so the user can tell
+"the persona disagreed with me" from "the persona had half the picture"), what
+this run could not see, and the single most useful offer - save the drafted
+seats, record it as a decision, or render the page. Pick one offer, not three.
 
-When `output.artifact` is `ask` and the run is of record, offer the rich page:
+If a result makes a persona look miscalibrated - it agreed with everything, or
+objected to things its real counterpart would not - say so once, with the
+evidence, and offer to adjust it through `persona-create`. Never edit a
+persona on your own.
 
-> Want this as a shareable page? `persona-council memo <id> --html` renders it.
-
-`always`: produce it without asking. `never`: do not offer.
+`output.artifact`: `ask` - the page can be the one offer when the run is of
+record (`persona-council memo <id> --html`); `always` - render it without
+asking; `never` - do not offer.
 
 ## When something goes wrong
 

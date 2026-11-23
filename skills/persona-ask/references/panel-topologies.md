@@ -34,7 +34,7 @@ asks for hardening or argument.
 
 ## fanout
 
-1. Build one neutral payload (see `independence.md`).
+1. Build one neutral brief (`dispatch.md`, step 2).
 2. Dispatch all seats **in a single message** so they run concurrently. Each
    sub-agent gets: the persona file contents, the payload, the verdict contract.
 3. No seat sees another's output. Do not tell any seat who else is on the panel.

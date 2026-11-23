@@ -66,7 +66,7 @@ the tools, test credentials, stop points, and a step budget (default 25).
 The goal is never a route. "See if people can find the export" becomes "you
 need last month's numbers in a spreadsheet for your manager", not "find the
 export button". Keep out known problem areas and what the team is worried
-about - `independence.md` applies in full.
+about - the brief rules in `dispatch.md` apply in full.
 
 Always set stop points for anything irreversible or outward-facing: paying,
 sending email or invites to real addresses, deleting data, publishing. Get test

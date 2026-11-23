@@ -99,8 +99,7 @@ Present it as one review, not as a vote count. In this order:
 3. **Your call**: the value disputes, and the check that settles each factual
    one.
 4. A compact seat table (seat, verdict, one line).
-5. One footer line: what went into the brief, where it is kept, and the one
-   offer worth making (save the drafted seats, or record it as a decision).
+5. The footer line from `dispatch.md` - one line, one offer.
 
 Splitting the findings by seat ("1 oppose, 2 abstain") or narrating the
 process makes a panel read worse than a plain review that found less - blind

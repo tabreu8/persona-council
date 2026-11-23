@@ -44,7 +44,7 @@ The walker gets a **goal**, never a route.
 
 What the mission must **not** contain: where the tricky part is, what the team
 is worried about, what previous walkers did, or any hint of the route. Same
-rule as `independence.md`: would this sentence still be here if you were hoping
+rule as the brief in `dispatch.md`: would this sentence still be here if you were hoping
 the journey went badly?
 
 ## Fidelity: only what the persona could know

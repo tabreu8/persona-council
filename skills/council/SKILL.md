@@ -1,6 +1,6 @@
 ---
 name: council
-description: Entry point for persona work — routes a request to the right persona capability (create, think, ask, panel, walkthrough) and picks the cheapest rung that answers the question. Use when the user asks for the council, for personas generally, for feedback or perspectives on something, or invokes /council without saying which mode they want.
+description: Entry point for persona work — routes a request to the right persona capability (create, think, ask, panel, walkthrough) and picks the rung that actually answers the question. Use when the user asks for the council, for personas generally, for feedback or perspectives on something, or invokes /council without saying which mode they want.
 argument-hint: '[what you want weighed, in plain words]'
 ---
 
@@ -24,31 +24,21 @@ are drafted, and run. Afterwards, offer once to save the seats that earned it.
 If the user named a persona that does not exist, that is different - stop and
 offer `persona-create`.
 
-## 2. Default to the cheapest rung
-
-| Rung | Spend |
-|---|---|
-| `think` | free, sees this conversation |
-| `ask` | 1 agent |
-| `walkthrough` | 1 per walker, plus your audit |
-| panel `fanout` / `chain` | N + 1 |
-| panel `roundtable` | N x rounds + 1 |
-
-Which rung answers it:
+## 2. Pick the rung that answers it
 
 - **One viewpoint** - "what would sales say", "quick gut check", a named
-  persona - is `think` or `ask`.
+  persona - is `persona-think` (free, sees this chat) or `persona-ask`
+  (1 agent, clean).
 - **A decision on an artifact** - "review this before we decide", "should we
-  ship this", a proposal or plan with no persona named - is a 3-seat `fanout`
-  panel. One seat is narrower than a plain review: in testing, a lone seat
-  caught no more planted problems than asking with no skill at all, while
-  three seats with different stakes plus a chairman caught more and surfaced
-  problems the plain review never mentioned.
+  ship this", a plan or proposal with no persona named - is a 3-seat `fanout`
+  panel (4 agents). One seat sees through one lens and reads narrower than a
+  plain review; three seats with different stakes plus a chairman who reads
+  the artifact find what a plain review misses. Don't offer one seat as the
+  cheaper alternative here - offer two seats if the user wants it smaller.
+- **Can people get through it** - `persona-walkthrough`, one agent per walker.
+- `chain` and `roundtable` only when the user asks for hardening or argument.
 
-Say what the next rung up would add, and let the user climb:
-
-> Asked the customer advocate — one clean read. If you want it weighed against
-> sales and finance too, that's a 4-agent panel.
+After a single ask, say what the panel would add, in one line.
 
 Two routings that get confused:
 
