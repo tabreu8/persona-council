@@ -41,7 +41,7 @@ Check which action tools this session really has before promising anything:
 
 | Product | Drive it with |
 |---|---|
-| web app or site | a browser tool (Playwright, a browser MCP); fetching pages if nothing else |
+| web app or site | a browser MCP; or Playwright from the shell if installed (`node -e "require('playwright')"` succeeds) - a short script per action that reports only visible text and controls; fetching raw pages only as a last resort |
 | CLI or install flow | a shell, in a throwaway directory |
 | API or SDK | the shell, curl, or a scratch script |
 | local app in this repo | start it first (the `run` skill, if present), then one of the above |

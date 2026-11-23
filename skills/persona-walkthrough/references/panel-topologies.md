@@ -93,7 +93,8 @@ the output as an injected dissenter, not a real council member.
 The chairman is the last sub-agent. It sees the brief and every verdict, but
 not the main conversation. It outputs:
 
-1. **Decision** - one line, with the confidence the evidence actually supports.
+1. **Decision** - decision-ready: approve, approve only if, or reject, with the
+   fallback if the conditions cannot be met, at the confidence the evidence supports.
 2. **Consensus vs dissent table** - seat, verdict, confidence, one-line position.
 3. **Where they agree** - and whether that agreement is load-bearing or shallow.
 4. **Where they disagree** - split into factual disputes (name the test that

@@ -36,6 +36,14 @@ writes this up:
 Don't switch next quarter. Ship it as an opt-in tier and migrate accounts on
 renewal. Confidence: medium — the whole thing hinges on a number nobody has run.
 
+## What must change
+1. Nobody has counted who pays more. The +14% is an average over 30 accounts
+   in one month; the heavy users it targets could see 3x. — all three seats
+2. Everyone moves on one day with 14 days' notice and no way back.
+   — customer-advocate, sales-lead
+3. Seats are billed in advance, usage in arrears: the switch month leaves a
+   cash hole nobody planned for. — nobody; the chairman found it in the doc
+
 ## Panel
 | Seat              | Verdict                  | Confidence | Position                                     |
 |-------------------|--------------------------|------------|----------------------------------------------|
@@ -55,8 +63,8 @@ export, and it ends the argument.
 owns one of those numbers, finance owns the other.
 
 ## Blind spots
-No seat raised support load. A bill people can't predict generates a ticket every
-month, and nobody in this room answers those tickets.
+No seat answers the support queue. A bill people can't predict generates a
+ticket every month.
 
 ## Confidence warning
 None — two seats disagreed on substance and the third refused to guess.
@@ -171,8 +179,10 @@ persona sees everything you've discussed, including what you're hoping to hear.
 
 ### Climb the ladder deliberately
 
-The skills recommend the cheapest rung that answers the question, and say what
-the next one up would add. Most questions are answered at `ask`.
+The skills pick the rung that answers the question and say what the next one up
+would add. One viewpoint is `ask`. A decision on a document starts at a 3-seat
+`fanout` — one lens alone reads narrower than a plain review (see *Does it
+beat just asking?* below).
 
 | Rung | Spend | What you get |
 |---|---|---|
@@ -329,7 +339,39 @@ If the server isn't connected it says so by name, instead of inventing a persona
 
 ## Does it actually work?
 
-Don't take the README's word for it. The package ships artifacts with **known
+### Does it beat just asking?
+
+We tested that directly. Same request — *"review proposal.md and tell me what
+you think before we decide"* — once to a plain agent with no skill, once
+through `/council` in a fresh project with no personas. A blind judge who had
+read the proposal picked which review they would rather have before deciding,
+without knowing which was which.
+
+| | Plain agent | Council |
+|---|---|---|
+| Panel (3 drafted seats + chairman), 5 cases, 15 pairs over the last three iterations | 2 wins | **12 wins**, 1 tie |
+| Single seat (`persona-ask`) on the same question, 8 pairs | **8 wins** | 0 |
+
+What that taught us, and what the skills now do about it:
+
+- **Recall is not where it wins.** A frontier model already catches most
+  planted flaws; on recall the two were at parity. The panel wins on what a
+  plain review misses — a cash gap from billing in arrears, a timeline that
+  contradicts itself, a loop with no design round left — because the chairman
+  reads the document itself after the seats report.
+- **One lens is narrower than a plain review.** A single seat lost every time
+  the question was "should we do this?", so the council sends decisions to a
+  3-seat panel and keeps `persona-ask` for "what would *this* person think?".
+- **Process chatter costs.** Seat bios, method and file paths are what made
+  early panels lose. Output leads with the decision and one ranked list of
+  what must change.
+
+Cost: a panel run is about 9× a plain answer (~$1.40 vs ~$0.15 at the time of
+testing). It is for decisions, not for every question.
+
+### Score your own roster
+
+The package ships artifacts with **known
 flaws planted in them**, across pricing, marketing, hiring and engineering —
 plus `invite-flow`, a tiny web app with planted usability problems for a
 walker to find:
@@ -421,9 +463,12 @@ eval          list | rubric | score
 uninstall     Removes what it installed; keeps what you wrote
 ```
 
-**No personas ship with this package.** Deliberately. A persona you didn't write
-is a viewpoint you can't tune. `/persona-create` builds your first in about
-two minutes, and `doctor` tells you which of yours are too soft to bother asking.
+**No personas ship with this package, and you don't need any to start.** Ask
+for the room on a decision and the council drafts seats for *that* decision —
+the person it lands on, the person who has to run it, the person who owns the
+number — runs them, and afterwards offers to save the ones that earned it. A
+saved persona is one you can tune; `/persona-create` sharpens one, and `doctor`
+tells you which of yours are too soft to bother asking.
 
 ---
 
@@ -517,8 +562,8 @@ evals/        artifacts with planted flaws, and the answer keys
 src/ bin/     installer, persona resolver, memory store, memo renderer
 ```
 
-`reference/independence.md` is the most opinionated file in the repo, and
-`reference/dispatch.md` the most load-bearing. Read those two if you read any.
+`reference/dispatch.md` is the most load-bearing file in the repo: how every
+seat is chosen, briefed, dispatched and presented. Read it if you read any.
 
 ---
 

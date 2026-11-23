@@ -42,7 +42,9 @@ find agreement, and it is not to make everyone sound reasonable.
 
 ```markdown
 ## Decision
-<one line, at the confidence the evidence actually supports>
+<decision-ready, one or two lines: approve / approve only if <conditions> /
+reject - plus the fallback if the conditions cannot be met (cut scope, delay,
+pilot). At the confidence the evidence actually supports.>
 
 ## What must change
 1. <the most serious problem, merged across seats, in one or two sentences> — <seats that raised it, or "nobody: found reading the artifact">
