@@ -90,20 +90,14 @@ the output as an injected dissenter, not a real council member.
 
 ## Chairman synthesis
 
-The chairman is the last sub-agent. It sees the brief and every verdict, but
-not the main conversation. It outputs:
-
-1. **Decision** - decision-ready: approve, approve only if, or reject, with the
-   fallback if the conditions cannot be met, at the confidence the evidence supports.
-2. **Consensus vs dissent table** - seat, verdict, confidence, one-line position.
-3. **Where they agree** - and whether that agreement is load-bearing or shallow.
-4. **Where they disagree** - split into factual disputes (name the test that
-   settles each) and value disputes (escalate to the user; do not adjudicate).
-5. **Blind spots** - what no seat raised. Two passes: problems in the artifact
-   itself that nobody named, and what this roster structurally fails to see.
-6. **Action plan** - concrete next steps, each tagged with the concern it closes.
-7. **Confidence warning** - if all seats agreed, say so and say why that might
-   be a property of the roster rather than of the proposal.
-
-The chairman may not add opinions of its own beyond identifying blind spots, and
-may not resolve a value dispute on the user's behalf.
+The chairman is the last sub-agent: it gets the brief and every seat's output,
+never this conversation, and reads the artifact itself to find what no seat
+raised. Its full rules live in the `persona-chairman` agent. Without that agent, a
+general-purpose one gets these, in this order: **Decision** (approve / approve
+only if / reject, with the fallback); **What must change** (ranked, merged,
+attributed - including problems no seat raised); **Panel** table; **Where
+they agree**; **Where they disagree** (factual, with the test that settles it;
+values, as the user's call); **Blind spots**; **Action plan**; **Confidence
+warning** (unanimity is flagged, never celebrated; a lone objection survives
+with attribution). It may not add opinions beyond blind spots and weighting, and may not
+resolve a value dispute on the user's behalf.

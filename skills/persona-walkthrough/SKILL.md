@@ -46,9 +46,16 @@ Check which action tools this session really has before promising anything:
 | API or SDK | the shell, curl, or a scratch script |
 | local app in this repo | start it first (the `run` skill, if present), then one of the above |
 
-If nothing can drive it, say so and offer a **paper walkthrough**: the walker
-steps through screenshots, a design file or the docs in order. Label the run as
-paper in the audit and the record - it tests comprehension, not interaction.
+If nothing can drive it, two fallbacks, labelled as such in the audit and the
+record:
+
+- **Relay walk** - you are the screen. Render each page as a person sees it
+  (visible text and controls only, nothing hidden), send it to the walker,
+  apply the action it names, and send back the result - continuing the same
+  walker each turn. Still tests navigation.
+- **Paper walk** - the walker steps through screenshots, a design file or the
+  docs in order. Tests comprehension, not interaction.
+
 **Check the driver before anyone walks with it.** Load the entry page yourself
 and compare what the tool reports with what a person would see. A driver that
 lists hidden elements - a closed dialog's buttons, a collapsed menu - shows the
